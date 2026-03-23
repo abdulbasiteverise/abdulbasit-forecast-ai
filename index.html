@@ -3,429 +3,293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ForecastIQ — WFM Decision Intelligence</title>
-  <meta name="description" content="Premium Workforce Management Forecasting Platform. Forecast Bias Adjustment, Erlang Staffing Optimization, Decision Intelligence." />
-  <link rel="stylesheet" href="styles.css" />
+  <title>ForecastIQ Decision Intelligence</title>
+  <meta
+    name="description"
+    content="ForecastIQ Decision Intelligence SaaS dashboard for forecast bias correction, staffing impact, SLA approximation, and WFM decision support."
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-<!-- ═══ TOP BAR ═══ -->
-<header class="topbar" id="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-logo">
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-          <rect width="22" height="22" rx="6" fill="#2563eb"/>
-          <path d="M5 11h4l2-5 2 10 2-5h2" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <span class="brand-name">ForecastIQ</span>
-      <span class="brand-pill">Decision Intelligence</span>
+  <header class="app-header">
+    <div>
+      <div class="eyebrow">ForecastIQ · Decision Intelligence</div>
+      <h1>WFM decision dashboard for forecast, staffing, and SLA actioning.</h1>
+      <p class="hero-copy">
+        Answer what is happening, why it is happening, and what to do next with one operational view.
+      </p>
     </div>
-
-    <nav class="topnav" id="topnav">
-      <a href="#inputs"    class="nav-tab active" data-section="inputs">Inputs</a>
-      <a href="#controls"  class="nav-tab" data-section="controls">Controls</a>
-      <a href="#outputs"   class="nav-tab" data-section="outputs">Outputs</a>
-      <a href="#insights"  class="nav-tab" data-section="insights">Insights</a>
-      <a href="#simulator" class="nav-tab" data-section="simulator">Simulator</a>
-      <a href="#email"     class="nav-tab" data-section="email">Report</a>
-    </nav>
-
-    <div class="topbar-right">
-      <button class="btn-theme" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
-        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-      </button>
-      <button class="btn-calculate" id="runBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        Calculate
-      </button>
+    <div class="header-actions">
+      <button class="button button-secondary" id="themeToggle" type="button" aria-label="Toggle theme">Theme</button>
+      <button class="button button-primary" id="runBtn" type="button">Run decision engine</button>
     </div>
-  </div>
-</header>
+  </header>
 
-<!-- ═══ HERO KPI STRIP ═══ -->
-<section class="kpi-strip">
-  <div class="kpi-strip-inner">
-    <div class="kpi-hero" id="kpi-confidence">
-      <div class="kpi-icon kpi-icon-blue">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+  <main class="page-shell">
+    <section class="kpi-bar" aria-label="Top KPIs">
+      <article class="kpi-card" id="kpiConfidenceCard">
+        <div class="kpi-icon">🛡️</div>
+        <div>
+          <p class="kpi-label">Confidence Score</p>
+          <p class="kpi-value" id="kv-confidence">—</p>
+          <p class="kpi-meta" id="kv-confidence-reason">Waiting for calculation</p>
+        </div>
+      </article>
+      <article class="kpi-card" id="kpiBiasCard">
+        <div class="kpi-icon">📈</div>
+        <div>
+          <p class="kpi-label">Volume Bias</p>
+          <p class="kpi-value" id="kv-bias">—</p>
+          <p class="kpi-meta" id="kv-bias-detail">Bias direction pending</p>
+        </div>
+      </article>
+      <article class="kpi-card" id="kpiFteCard">
+        <div class="kpi-icon">👥</div>
+        <div>
+          <p class="kpi-label">Δ FTE Impact</p>
+          <p class="kpi-value" id="kv-fte">—</p>
+          <p class="kpi-meta" id="kv-fte-detail">Staffing delta pending</p>
+        </div>
+      </article>
+      <article class="kpi-card" id="kpiSlaCard">
+        <div class="kpi-icon">☎️</div>
+        <div>
+          <p class="kpi-label">SLA Estimate</p>
+          <p class="kpi-value" id="kv-sla">—</p>
+          <p class="kpi-meta" id="kv-sla-detail">Service level pending</p>
+        </div>
+      </article>
+      <article class="kpi-card" id="kpiMapeCard">
+        <div class="kpi-icon">🎯</div>
+        <div>
+          <p class="kpi-label">MAPE</p>
+          <p class="kpi-value" id="kv-mape">—</p>
+          <p class="kpi-meta" id="kv-mape-detail">Forecast accuracy pending</p>
+        </div>
+      </article>
+      <article class="kpi-card" id="kpiAhtBiasCard">
+        <div class="kpi-icon">⏱️</div>
+        <div>
+          <p class="kpi-label">AHT Bias</p>
+          <p class="kpi-value" id="kv-aht-bias">—</p>
+          <p class="kpi-meta" id="kv-aht-bias-detail">AHT bias pending</p>
+        </div>
+      </article>
+      <article class="kpi-card" id="kpiAhtMapeCard">
+        <div class="kpi-icon">🧠</div>
+        <div>
+          <p class="kpi-label">AHT Accuracy (MAPE)</p>
+          <p class="kpi-value" id="kv-aht-mape">—</p>
+          <p class="kpi-meta" id="kv-aht-mape-detail">AHT accuracy pending</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="column column-left">
+        <section class="card" id="inputs">
+          <div class="card-header">
+            <div>
+              <p class="card-step">01 · Input Engine</p>
+              <h2>Historical inputs and tomorrow forecast</h2>
+            </div>
+            <p class="card-caption">Weekly history drives bias, confidence, and staffing recommendation.</p>
+          </div>
+
+          <div class="table-shell">
+            <table class="data-table" id="dataTable">
+              <thead>
+                <tr>
+                  <th>Week</th>
+                  <th>Fcst Vol</th>
+                  <th>Act Vol</th>
+                  <th>Forecast AHT</th>
+                  <th>Actual AHT</th>
+                  <th>Use</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="dataBody"></tbody>
+            </table>
+          </div>
+
+          <div class="validation-banner" id="ahtValidationBanner">AHT validation checks will appear here when needed.</div>
+
+          <div class="button-row">
+            <button class="button button-secondary" id="addRowBtn" type="button">Add week</button>
+            <button class="button button-ghost" id="clearDataBtn" type="button">Clear all</button>
+          </div>
+
+          <div class="input-grid">
+            <label class="field">
+              <span>Tomorrow Forecast Volume</span>
+              <input type="number" id="tomorrowVol" min="0" placeholder="1200" />
+            </label>
+            <label class="field">
+              <span>Tomorrow Forecast AHT (sec)</span>
+              <input type="number" id="tomorrowAHT" min="30" placeholder="310" />
+            </label>
+          </div>
+        </section>
+
+        <section class="card" id="controls">
+          <div class="card-header">
+            <div>
+              <p class="card-step">02 · Control Panel</p>
+              <h2>Scenario and adjustment controls</h2>
+            </div>
+            <p class="card-caption">Choose how strongly the engine should react to bias and scenario changes.</p>
+          </div>
+
+          <div class="control-stack">
+            <section class="sub-card">
+              <div class="sub-card-header">
+                <h3>Bias Controls</h3>
+                <p>Decide which historical lens should drive the final forecast.</p>
+              </div>
+              <label class="field slider-field">
+                <span>Bias Window</span>
+                <div class="slider-readout"><strong id="nWeeksVal">4 Weeks</strong><span>used for recent bias</span></div>
+                <input type="range" id="nWeeks" min="2" max="20" value="4" />
+              </label>
+              <div class="pill-group" id="biasModeGroup">
+                <label class="pill active"><input type="radio" name="biasMode" value="overall" checked />Overall</label>
+                <label class="pill"><input type="radio" name="biasMode" value="recent" />Recent</label>
+                <label class="pill"><input type="radio" name="biasMode" value="weighted" />Weighted</label>
+              </div>
+            </section>
+
+            <section class="sub-card">
+              <div class="sub-card-header">
+                <h3>Sensitivity</h3>
+                <p>Control how aggressively the adjustment applies detected bias.</p>
+              </div>
+              <div class="pill-group" id="sensitivityGroup">
+                <label class="pill"><input type="radio" name="sensitivity" value="conservative" />Conservative</label>
+                <label class="pill active"><input type="radio" name="sensitivity" value="balanced" checked />Balanced</label>
+                <label class="pill"><input type="radio" name="sensitivity" value="aggressive" />Aggressive</label>
+              </div>
+            </section>
+
+            <section class="sub-card">
+              <div class="sub-card-header">
+                <h3>Scenario</h3>
+                <p>Stress-test the recommendation before changing tomorrow's plan.</p>
+              </div>
+              <label class="field slider-field">
+                <span>Volume Adjustment</span>
+                <div class="slider-readout"><strong id="volAdjVal">0%</strong><span>scenario lift / reduction</span></div>
+                <input type="range" id="volAdj" min="-30" max="30" value="0" />
+              </label>
+              <label class="field slider-field">
+                <span>AHT Adjustment</span>
+                <div class="slider-readout"><strong id="ahtAdjVal">0%</strong><span>scenario handle-time change</span></div>
+                <input type="range" id="ahtAdj" min="-30" max="30" value="0" />
+              </label>
+              <div class="scenario-message" id="scenarioMessage">Scenario simulation will describe staffing impact after calculation.</div>
+            </section>
+
+            <section class="sub-card">
+              <div class="sub-card-header">
+                <h3>FTE Inputs</h3>
+                <p>Use your operating assumptions to translate workload into staffing requirement.</p>
+              </div>
+              <div class="input-grid">
+                <label class="field">
+                  <span>Shrinkage %</span>
+                  <input type="number" id="shrinkage" value="25" min="0" max="60" step="0.5" />
+                </label>
+                <label class="field">
+                  <span>Occupancy %</span>
+                  <input type="number" id="occupancy" value="85" min="50" max="100" step="0.5" />
+                </label>
+                <label class="field">
+                  <span>Hours / FTE</span>
+                  <input type="number" id="workHours" value="8" min="1" max="12" step="0.5" />
+                </label>
+                <label class="field">
+                  <span>Available FTE</span>
+                  <input type="number" id="availableFTE" value="50" min="0" />
+                </label>
+              </div>
+            </section>
+          </div>
+        </section>
       </div>
-      <div class="kpi-content">
-        <span class="kpi-num" id="kv-confidence">—</span>
-        <span class="kpi-lbl">Confidence</span>
+
+      <div class="column column-right">
+        <section class="card" id="outputs">
+          <div class="card-header">
+            <div>
+              <p class="card-step">03 · Output Panel</p>
+              <h2>Decision summary and recommended action</h2>
+            </div>
+            <p class="card-caption">Translate forecast performance into a business decision, staffing position, and next step.</p>
+          </div>
+
+          <div class="status-badges" id="statusBadges">
+            <span class="badge">Waiting for calculation</span>
+          </div>
+
+          <div class="output-grid" id="outputGrid">
+            <div class="empty-state">Run the decision engine to see the final forecast, recommendation, and business impact.</div>
+          </div>
+        </section>
+
+        <section class="card" id="insights">
+          <div class="card-header">
+            <div>
+              <p class="card-step">04 · Insights Engine</p>
+              <h2>Why this is happening</h2>
+            </div>
+            <p class="card-caption">Insights emphasize AHT bias, AHT trend, AHT accuracy, and the staffing implications of handle-time movement.</p>
+          </div>
+
+          <div class="insights-grid" id="insightsPanel">
+            <div class="empty-state small">Insights will appear after calculation.</div>
+          </div>
+        </section>
+
+        <section class="card" id="calculation-engine">
+          <div class="card-header">
+            <div>
+              <p class="card-step">05 · Calculation Engine</p>
+              <h2>How the recommendation was calculated</h2>
+            </div>
+            <p class="card-caption">Inspect bias math, error history, SLA approximation, and scenario sensitivity.</p>
+          </div>
+
+          <div class="calc-grid">
+            <article class="calc-summary" id="calcSummary">
+              <div class="empty-state small">Run a calculation to review the adjustment logic.</div>
+            </article>
+            <article class="calc-summary">
+              <div class="summary-title">Metrics detail</div>
+              <div class="table-shell metrics-shell">
+                <table class="data-table metrics-table">
+                  <thead>
+                    <tr>
+                      <th>Week</th>
+                      <th>Vol Error %</th>
+                      <th>|Vol Error|</th>
+                      <th>AHT Error %</th>
+                      <th>|AHT Error|</th>
+                    </tr>
+                  </thead>
+                  <tbody id="metricsBody"></tbody>
+                  <tfoot id="metricsFoot"></tfoot>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
       </div>
-    </div>
-    <div class="kpi-sep"></div>
-    <div class="kpi-hero" id="kpi-bias">
-      <div class="kpi-icon kpi-icon-orange">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-      </div>
-      <div class="kpi-content">
-        <span class="kpi-num" id="kv-bias">—</span>
-        <span class="kpi-lbl">Vol Bias</span>
-      </div>
-    </div>
-    <div class="kpi-sep"></div>
-    <div class="kpi-hero" id="kpi-fte">
-      <div class="kpi-icon kpi-icon-purple">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      </div>
-      <div class="kpi-content">
-        <span class="kpi-num" id="kv-fte">—</span>
-        <span class="kpi-lbl">ΔFTE Impact</span>
-      </div>
-    </div>
-    <div class="kpi-sep"></div>
-    <div class="kpi-hero" id="kpi-sla">
-      <div class="kpi-icon kpi-icon-green">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-      </div>
-      <div class="kpi-content">
-        <span class="kpi-num" id="kv-sla">—</span>
-        <span class="kpi-lbl">SLA Estimate</span>
-      </div>
-    </div>
-    <div class="kpi-sep"></div>
-    <div class="kpi-hero" id="kpi-mape">
-      <div class="kpi-icon kpi-icon-red">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      </div>
-      <div class="kpi-content">
-        <span class="kpi-num" id="kv-mape">—</span>
-        <span class="kpi-lbl">MAPE (Vol)</span>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
+  </main>
 
-<!-- ═══ MAIN LAYOUT ═══ -->
-<main class="main-wrap">
-  <div class="main-grid">
-
-    <!-- ──── LEFT SIDEBAR ──── -->
-    <aside class="sidebar" id="sidebar">
-
-      <!-- INPUT ENGINE -->
-      <section class="card" id="inputs">
-        <div class="card-head">
-          <div class="card-title-group">
-            <div class="card-num">01</div>
-            <h2 class="card-title">Input Engine</h2>
-          </div>
-          <button class="info-btn" data-tip="Enter your weekly forecast and actual volume/AHT data. Toggle weeks on/off to exclude them from calculations. Add rows as needed." aria-label="Info">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </button>
-        </div>
-
-        <div class="table-scroll">
-          <table class="data-table" id="dataTable">
-            <thead>
-              <tr>
-                <th>Week</th>
-                <th>Fcst Vol</th>
-                <th>Act Vol</th>
-                <th>Fcst AHT</th>
-                <th>Act AHT</th>
-                <th title="Include">✓</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="dataBody"></tbody>
-          </table>
-        </div>
-
-        <div class="table-actions">
-          <button class="btn-outline" id="addRowBtn">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            Add Week
-          </button>
-          <button class="btn-ghost-danger" id="clearDataBtn">Clear All</button>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="field-grid">
-          <div class="field-group">
-            <label class="field-label">Tomorrow Forecast Volume</label>
-            <input type="number" id="tomorrowVol" class="field-input" placeholder="e.g. 1200" min="0" />
-          </div>
-          <div class="field-group">
-            <label class="field-label">Tomorrow Forecast AHT (sec)</label>
-            <input type="number" id="tomorrowAHT" class="field-input" placeholder="e.g. 320" min="0" />
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTROL PANEL -->
-      <section class="card" id="controls">
-        <div class="card-head">
-          <div class="card-title-group">
-            <div class="card-num">02</div>
-            <h2 class="card-title">Control Panel</h2>
-          </div>
-          <button class="info-btn" data-tip="Tune the bias calculation window, weighting method, and sensitivity to control how aggressively the system corrects the forecast." aria-label="Info">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </button>
-        </div>
-
-        <!-- Bias Controls sub-card -->
-        <div class="sub-card">
-          <div class="sub-card-title">Bias Controls</div>
-
-          <div class="field-group">
-            <div class="slider-label-row">
-              <label class="field-label">Bias Window</label>
-              <span class="slider-val" id="nWeeksVal">4</span>
-              <span class="slider-unit">Weeks</span>
-            </div>
-            <div class="slider-wrap">
-              <input type="range" id="nWeeks" class="slider" min="2" max="20" value="4" />
-              <div class="slider-track-fill" id="nWeeksFill"></div>
-            </div>
-          </div>
-
-          <div class="toggle-group">
-            <span class="toggle-label">Bias Mode</span>
-            <div class="toggle-pills" id="biasModeGroup">
-              <label class="toggle-pill active"><input type="radio" name="biasMode" value="overall" checked />Overall</label>
-              <label class="toggle-pill"><input type="radio" name="biasMode" value="recent" />Recent</label>
-              <label class="toggle-pill"><input type="radio" name="biasMode" value="weighted" />Weighted</label>
-            </div>
-          </div>
-
-          <div class="toggle-group">
-            <span class="toggle-label">Sensitivity</span>
-            <div class="toggle-pills" id="sensitivityGroup">
-              <label class="toggle-pill"><input type="radio" name="sensitivity" value="conservative" />Conservative</label>
-              <label class="toggle-pill active"><input type="radio" name="sensitivity" value="balanced" checked />Balanced</label>
-              <label class="toggle-pill"><input type="radio" name="sensitivity" value="aggressive" />Aggressive</label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Scenario Simulation sub-card -->
-        <div class="sub-card">
-          <div class="sub-card-title">Scenario Simulation</div>
-
-          <div class="field-group">
-            <div class="slider-label-row">
-              <label class="field-label">Volume Adjustment</label>
-              <span class="slider-val slider-val-bipolar" id="volAdjVal">0</span>
-              <span class="slider-unit">%</span>
-            </div>
-            <input type="range" id="volAdj" class="slider slider-bipolar" min="-30" max="30" value="0" />
-          </div>
-
-          <div class="field-group">
-            <div class="slider-label-row">
-              <label class="field-label">AHT Adjustment</label>
-              <span class="slider-val slider-val-bipolar" id="ahtAdjVal">0</span>
-              <span class="slider-unit">%</span>
-            </div>
-            <input type="range" id="ahtAdj" class="slider slider-bipolar" min="-30" max="30" value="0" />
-          </div>
-        </div>
-
-        <!-- FTE Parameters sub-card -->
-        <div class="sub-card">
-          <div class="sub-card-title">FTE Parameters</div>
-          <div class="field-grid">
-            <div class="field-group">
-              <label class="field-label">Shrinkage %</label>
-              <input type="number" id="shrinkage" class="field-input" value="25" min="0" max="60" step="0.5" />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Occupancy %</label>
-              <input type="number" id="occupancy" class="field-input" value="85" min="50" max="100" step="0.5" />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Hours / FTE</label>
-              <input type="number" id="workHours" class="field-input" value="8" min="1" max="12" step="0.5" />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Available FTE</label>
-              <input type="number" id="availableFTE" class="field-input" value="50" min="0" />
-            </div>
-          </div>
-        </div>
-
-      </section>
-    </aside>
-
-    <!-- ──── RIGHT CONTENT ──── -->
-    <div class="content-col">
-
-      <!-- OUTPUTS -->
-      <section class="card" id="outputs">
-        <div class="card-head">
-          <div class="card-title-group">
-            <div class="card-num">03</div>
-            <h2 class="card-title">Output Panel</h2>
-          </div>
-          <div class="card-head-right">
-            <div class="traffic-lights" id="trafficLights" style="display:none">
-              <span class="tl-badge" id="tl-bias">Bias</span>
-              <span class="tl-badge" id="tl-sla">SLA</span>
-              <span class="tl-badge" id="tl-staff">Staff</span>
-            </div>
-            <button class="info-btn" data-tip="Real-time forecast adjustments using three bias methods plus scenario simulation. Confidence score and SLA estimate included." aria-label="Info">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            </button>
-          </div>
-        </div>
-        <div id="outputGrid" class="output-grid">
-          <div class="empty-state">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            <p>Run calculations to see results</p>
-            <button class="btn-primary-sm" onclick="document.getElementById('runBtn').click()">Calculate Now</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- CALC ENGINE / METRICS -->
-      <section class="card" id="metrics">
-        <div class="card-head">
-          <div class="card-title-group">
-            <div class="card-num">04</div>
-            <h2 class="card-title">Calculation Engine</h2>
-          </div>
-          <button class="info-btn" data-tip="Full breakdown of error metrics: MAPE, bias, recent bias and weighted bias for both Volume and AHT." aria-label="Info">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </button>
-        </div>
-        <div class="table-scroll">
-          <table class="metrics-table" id="metricsTable">
-            <thead>
-              <tr>
-                <th>Week</th>
-                <th>Vol Error %</th>
-                <th>|Vol Error|</th>
-                <th>AHT Error %</th>
-                <th>|AHT Error|</th>
-              </tr>
-            </thead>
-            <tbody id="metricsBody"></tbody>
-            <tfoot id="metricsFoot"></tfoot>
-          </table>
-        </div>
-      </section>
-
-      <!-- INSIGHTS -->
-      <section class="card" id="insights">
-        <div class="card-head">
-          <div class="card-title-group">
-            <div class="card-num">05</div>
-            <h2 class="card-title">Insights Engine</h2>
-          </div>
-          <button class="info-btn" data-tip="AI-grade root cause analysis and business-ready recommendations generated from your forecast data." aria-label="Info">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </button>
-        </div>
-        <div id="insightsPanel" class="insights-panel">
-          <div class="empty-state-sm">Insights will appear after calculation.</div>
-        </div>
-      </section>
-
-      <!-- SIMULATOR -->
-      <section class="card" id="simulator">
-        <div class="card-head">
-          <div class="card-title-group">
-            <div class="card-num">06</div>
-            <h2 class="card-title">Scenario Simulator</h2>
-          </div>
-          <button class="info-btn" data-tip="What-if analysis: adjust volume and AHT to see downstream FTE and SLA impact in real time." aria-label="Info">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </button>
-        </div>
-        <div id="simCards" class="sim-grid">
-          <div class="empty-state-sm">Run calculation first.</div>
-        </div>
-      </section>
-
-      <!-- CAPACITY & SLA -->
-      <section class="card" id="capacity">
-        <div class="card-head">
-          <div class="card-title-group">
-            <div class="card-num">07</div>
-            <h2 class="card-title">Capacity &amp; SLA</h2>
-          </div>
-          <button class="info-btn" data-tip="Compare required vs available FTE. Estimate service level based on staffing, volume and AHT." aria-label="Info">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </button>
-        </div>
-        <div id="capacityPanel" class="capacity-grid">
-          <div class="empty-state-sm">Run calculation first.</div>
-        </div>
-      </section>
-
-      <!-- EMAIL REPORT -->
-      <section class="card" id="email">
-        <div class="card-head">
-          <div class="card-title-group">
-            <div class="card-num">08</div>
-            <h2 class="card-title">Executive Report</h2>
-          </div>
-          <button class="info-btn" data-tip="One-click executive email ready for Gmail or Outlook. Covers situation, insights, risk and recommendations." aria-label="Info">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </button>
-        </div>
-        <div class="email-section">
-          <div class="email-fields">
-            <input type="text" id="emailTo"   class="field-input" placeholder="To: ops-leadership@company.com" />
-            <input type="text" id="emailFrom" class="field-input" placeholder="From: your.name@company.com" />
-          </div>
-          <div class="email-actions">
-            <button class="btn-primary" id="generateEmailBtn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              Generate Report
-            </button>
-            <button class="btn-outline" id="copyEmailBtn" style="display:none">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copy to Clipboard
-            </button>
-          </div>
-          <div id="emailOutput" class="email-output" style="display:none"></div>
-        </div>
-      </section>
-
-      <!-- LEARNING MODE -->
-      <section class="card" id="learning">
-        <div class="card-head">
-          <div class="card-title-group">
-            <div class="card-num">09</div>
-            <h2 class="card-title">Learning Mode</h2>
-          </div>
-          <button class="info-btn" data-tip="Understand every metric — what it is, why it matters, and how to act on it." aria-label="Info">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </button>
-        </div>
-        <div class="accordion" id="learningAccordion"></div>
-      </section>
-
-    </div><!-- /content-col -->
-  </div><!-- /main-grid -->
-</main>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-inner">
-    <span class="footer-brand">ForecastIQ</span>
-    <span class="footer-sep">·</span>
-    <span>Built by <strong>Abdul Basit</strong> — WFM &amp; Forecasting Specialist</span>
-    <span class="footer-sep">·</span>
-    <span class="footer-tags">Workforce Management · Forecast Bias Adjustment · Erlang Staffing · Decision Intelligence</span>
-  </div>
-</footer>
-
-<!-- TOOLTIP -->
-<div class="tooltip" id="tooltipEl" role="tooltip"></div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
